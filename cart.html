@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Travel Vacation Website</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+ <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Open Sans', sans-serif;
+}
+
+body {
+  background: #fff;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 40px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+.logo img {
+  width: 120px;
+}
+.logo span{
+    margin-top: 10px;
+}
+
+.search-box {
+  position: relative;
+  width: 55%;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 14px 50px 14px 20px;
+  border-radius: 30px;
+  border: none;
+  background: #F31B03;
+  color: #fff;
+  font-size: 16px;
+}
+
+.search-box input::placeholder {
+  color: #fff;
+}
+
+.search-icon {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  padding-bottom: 15px;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #000;
+  font-weight: 600;
+}
+.header-icons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.icon-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: #000;
+}
+.icon-btn img{
+  width: 70px;
+}
+
+/* PROFILE DROPDOWN */
+.profile-wrapper {
+  position: relative;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  background: #F31B03;
+  border-radius: 10px;
+  padding: 15px;
+  width: 200px;
+  display: none;
+  flex-direction: column;
+  z-index: 1000;
+}
+
+.profile-dropdown h4 {
+  color: #fff;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.profile-dropdown a {
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 0;
+  font-size: 14px;
+}
+
+.profile-dropdown a:hover {
+  opacity: 0.8;
+}
+
+.profile-dropdown .logout {
+  border-top: 1px solid rgba(255,255,255,0.4);
+  margin-top: 8px;
+  padding-top: 10px;
+}
+
+/* NOTIFICATION POPUP */
+.notification-popup {
+  position: absolute;
+  top: 80px;
+  right: 40px;
+  background: #F31B03;
+  color: #fff;
+  padding: 15px 20px;
+  border-radius: 10px;
+  display: none;
+  z-index: 999;
+}
+
+@media(max-width:768px){
+  .search-box {display:none;}}
+  .cart-section {
+    padding: 40px 20px;
+}
+
+.cart-container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    gap: 40px;
+}
+
+/* LEFT */
+.cart-left {
+    flex: 2;
+    background: white;
+    border-radius: 10px;
+}
+
+.cart-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    background: red;
+    color: white;
+    padding: 20px;
+    font-size: 18px;
+}
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.cart-item img {
+    width: 90px;
+    border-radius: 10px;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    border: 1px solid #000;
+    border-radius: 20px;
+    width: 90px;
+    justify-content: space-between;
+}
+
+.quantity button {
+    background: none;
+    border: none;
+    font-size: 20px;
+    width: 30px;
+    cursor: pointer;
+}
+
+.coupon {
+    display: flex;
+    gap: 20px;
+    padding: 30px 20px;
+}
+
+.coupon input {
+    padding: 14px;
+    border-radius: 30px;
+    border: 1px solid #aaa;
+    width: 200px;
+}
+
+.coupon button {
+    padding: 14px 30px;
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+/* RIGHT */
+.cart-right {
+    flex: 1;
+    background: red;
+    color: white;
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.cart-right h3 {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    font-size: 20px;
+    border-top: 1px solid rgba(255,255,255,0.5);
+    padding-top: 20px;
+}
+
+.checkout-btn {
+    margin-top: 30px;
+    width: 100%;
+    padding: 14px;
+    background: white;
+    color: black;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Responsive */
+@media(max-width: 900px){
+    .cart-container {
+        flex-direction: column;
+    }
+
+    .cart-header,
+    .cart-item {
+        grid-template-columns: 1fr;
+        row-gap: 10px;
+    }
+}
+.site-footer {
+    background: black;
+    color: white;
+    padding: 40px 20px;
+}
+
+.footer-main {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 35px;
+}
+
+.footer-col {
+    min-width: 150px;
+}
+
+.footer-logo {
+    width: 60px;
+    margin-bottom: 10px;
+}
+
+.footer-col h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.footer-col a, .footer-col p {
+    display: block;
+    color: white;
+    text-decoration: none;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+}
+
+.footer-col a:hover {
+    text-decoration: underline;
+}
+
+/* Social Icons */
+.social-icons img {
+    width: 22px;
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 35px;
+    font-size: 0.9rem;
+}
+
+.footer-bottom a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.footer-bottom a:hover {
+    text-decoration: underline;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .test-cards {
+        flex-direction: column;
+        align-items: center;
+    }
+    .footer-main {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-main {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+
+ </style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+  <div class="logo">
+    <img src="logo.png" alt="logo">
+    <span>Wanderwise</span>
+  </div>
+
+  <div class="search-box">
+    <input type="text" placeholder="Destination Lists">
+    <span class="search-icon">🔍</span>
+  </div>
+ <div class="header-icons">
+     <div class="profile-wrapper">
+    <button class="icon-btn" onclick="toggleProfile()">
+      <img src="profile.png">
+    </button>
+     <div class="profile-dropdown" id="profileDropdown">
+      <h4>My Account</h4>
+      <a href="profile.html">Personal Information</a>
+      <a href="booking.html">My Booking</a>
+      <a href="password.html">Password Manager</a>
+      <a href="logout.html" class="logout">Logout</a>
+    </div>
+  </div>
+
+  <!-- Wishlist -->
+  <a href="wishlist.html" class="icon-btn" title="Wishlist">
+    <svg viewBox="0 0 24 24">
+      <path d="M12 21s-6.7-4.4-9.3-7C-1.4 10.1 2.1 4 7.3 6.5 9 7.4 10 9 12 11c2-2 3-3.6 4.7-4.5C21.9 4 25.4 10.1 21.3 14c-2.6 2.6-9.3 7-9.3 7z"/>
+    </svg>
+  </a>
+
+  <!-- Cart -->
+  <a href="cart.html" class="icon-btn" title="Cart">
+    <svg viewBox="0 0 24 24">
+      <path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM7.2 14h9.5a2 2 0 0 0 1.9-1.4l2.2-6H6.3L5.8 4H2v2h2l3.6 8z"/>
+    </svg>
+  </a>
+
+ 
+ 
+
+     <button class="icon-btn" onclick="toggleBell()">
+    <svg viewBox="0 0 24 24">
+      <path d="M12 22a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22zm6-6v-5a6 6 0 0 0-5-5.9V4a1 1 0 0 0-2 0v1.1A6 6 0 0 0 6 11v5l-2 2v1h16v-1z"/>
+    </svg>
+  </button>
+  </div></header>
+  <nav class="nav">
+    <a href="home.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="categories.html">Categories</a>
+    <a href="packages.html">Packages</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+<script>
+    function toggleProfile() {
+  const dropdown = document.getElementById("profileDropdown");
+  dropdown.style.display =
+    dropdown.style.display === "flex" ? "none" : "flex";
+}
+
+function toggleBell() {
+  let popup = document.getElementById("notifyPopup");
+
+  if (!popup) {
+    popup = document.createElement("div");
+    popup.id = "notifyPopup";
+    popup.className = "notification-popup";
+    popup.innerHTML = "<strong>Order Update</strong><br>Your Booking is confirmed";
+    document.body.appendChild(popup);
+  }
+
+  popup.style.display =
+    popup.style.display === "block" ? "none" : "block";
+}
+
+/* Close dropdown when clicking outside */
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".profile-wrapper")) {
+    document.getElementById("profileDropdown").style.display = "none";
+  }
+});
+
+</script>
+
+
+<section class="cart-section">
+    <div class="cart-container">
+
+        <!-- LEFT CART -->
+        <div class="cart-left">
+            <div class="cart-header">
+                <span>Destination</span>
+                <span>Name</span>
+                <span>Quantity Package</span>
+                <span>Subtotal</span>
+            </div>
+
+            <div class="cart-item">
+                <img src="bali.png" alt="Bali">
+
+                <div class="item-name">
+                    <h3>Bali Vacation trip</h3>
+                </div>
+
+                <div class="quantity">
+                    <button onclick="changeQty(-1)">−</button>
+                    <span id="qty">1</span>
+                    <button onclick="changeQty(1)">+</button>
+                </div>
+
+                <div class="price">
+                    Rs.<span id="subtotal">25000</span>
+                </div>
+            </div>
+
+            <div class="coupon">
+                <input type="text" id="coupon" placeholder="Coupencode">
+                <button onclick="applyCoupon()">Apply coupen</button>
+            </div>
+        </div>
+
+        <!-- RIGHT SUMMARY -->
+        <div class="cart-right">
+            <h3>Order Summary</h3>
+
+            <div class="summary-row">
+                <span>Booking package</span>
+                <span id="summaryQty">1</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span>Rs.<span id="summarySubtotal">25000</span></span>
+            </div>
+
+            <div class="summary-row">
+                <span>Business Class</span>
+                <span>—</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Taxes</span>
+                <span>Rs.00.0</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Coupen Discount</span>
+                <span>Rs.<span id="discount">0</span></span>
+            </div>
+
+            <div class="summary-total">
+                <span>Total</span>
+                <span>Rs.<span id="total">25000</span></span>
+            </div>
+
+            <button class="checkout-btn" onclick="checkout()">
+                Proceed to checkout
+            </button>
+        </div>
+
+    </div>
+</section>
+<script>
+  function checkout() {
+    window.location.href = "payment.html";
+}
+</script>
+  <footer class="site-footer">
+    <div class="footer-main">
+
+        <!-- Brand -->
+        <div class="footer-col">
+            <img src="logo.png" alt="Wanderwise" class="footer-logo">
+            <p>Wanderwise</p>
+        </div>
+
+        <!-- About Us -->
+        <div class="footer-col">
+            <h3>About Us</h3>
+            <a href="#">Who We Are</a>
+            <a href="#">Our Mission</a>
+            <a href="#">How It Works</a>
+            <a href="#">Success</a>
+            <a href="#">Vacations</a>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+            <h3>Quick Links</h3>
+            <a href="#">Browse</a>
+            <a href="#">Packages</a>
+            <a href="#">Categories</a>
+            <a href="#">Support</a>
+            <a href="#">Blog</a>
+        </div>
+
+        <!-- Explore -->
+        <div class="footer-col">
+            <h3>Explore</h3>
+            <a href="#">Adventure</a>
+            <a href="#">Beach</a>
+            <a href="#">City Tours</a>
+            <a href="#">Family</a>
+        </div>
+
+        <!-- Contact & Social -->
+        <div class="footer-col footer-contact">
+            <h3>Contact & Social</h3>
+            <p>123 Saik Street, Chennai, TN</p>
+            <p>+91-7867980-688</p>
+            <p>Wan@wanderwisetravel.com</p>
+            <div class="social-icons">
+                <img src="youtube.png" alt="YouTube">
+                <img src="google.png" alt="Google">
+                <img src="fb.png" alt="Facebook">
+                <img src="twitter.png" alt="Twitter">
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+        <p>© 2025 wanderwisevacation. All rights reserved.</p>
+        <p><a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a></p>
+    </div>
+</footer>
+
+</body>
+</html>
